@@ -15,10 +15,22 @@ jobs:
   macos_tests:
     name: macOS Tests
     runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        swift: ["6.0.3", "6.1.3", "6.2.4", "6.3.3", "6.4.4"]
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: swift --version
-      - run: swift test
+      - name: Install Swiftly
+        run: |
+          curl -O https://download.swift.org/swiftly/darwin/swiftly.pkg && \
+          installer -pkg swiftly.pkg -target CurrentUserHomeDirectory && \
+          ~/.swiftly/bin/swiftly init --quiet-shell-followup && \
+          . "${SWIFTLY_HOME_DIR:-$HOME/.swiftly}/env.sh" && \
+          hash -r
+      - run: swiftly install ${{ matrix.swift }}
+      - run: swiftly use ${{ matrix.swift }}
+      - run: swiftly run swift test
 
   linux_tests:
     name: Linux Tests (Swift ${{ matrix.swift }})
