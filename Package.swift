@@ -21,7 +21,6 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax", "600.0.0"..<"604.0.0"),
         .package(url: "https://github.com/pointfreeco/swift-macro-testing.git", exact: "0.7.0"),
-        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.5"),
     ],
     targets: [
         .target(
@@ -72,7 +71,6 @@ let package = Package(
             dependencies: [
                 "UseCaseMacroMacros",
                 .product(name: "MacroTesting", package: "swift-macro-testing"),
-                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ],
             swiftSettings: [.enableExperimentalFeature("StrictConcurrency")]
