@@ -27,9 +27,9 @@ jobs:
           ~/.swiftly/bin/swiftly init --quiet-shell-followup --skip-install && \
           . "${SWIFTLY_HOME_DIR:-$HOME/.swiftly}/env.sh" && \
           hash -r
-      - run: swiftly install ${{ matrix.swift }}
-      - run: swiftly use ${{ matrix.swift }}
-      - run: swiftly run swift test
+      - run: ~/.swiftly/bin/swiftly install ${{ matrix.swift }}
+      - run: ~/.swiftly/bin/swiftly use ${{ matrix.swift }}
+      - run: ~/.swiftly/bin/swiftly run swift test
 
   linux_tests:
     name: Linux Tests (Swift ${{ matrix.swift }})
