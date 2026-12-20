@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.1
 import CompilerPluginSupport
 import PackageDescription
 
@@ -49,13 +49,6 @@ let package = Package(
             ],
             swiftSettings: [
                 .enableExperimentalFeature("StrictConcurrency"),
-                .unsafeFlags(
-                    [
-                        "-Xfrontend", "-entry-point-function-name",
-                        "-Xfrontend", "wWinMain",
-                    ],
-                    .when(platforms: [.windows])
-                ),
             ]
         ),
         // I usually put API tests in with the main test target but then it depends on
