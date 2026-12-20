@@ -13,7 +13,7 @@ concurrency:
 jobs:
   macos_tests:
     name: macOS Tests
-    runs-on: macos-27
+    runs-on: xcode-27
     strategy:
       fail-fast: false
       matrix:
