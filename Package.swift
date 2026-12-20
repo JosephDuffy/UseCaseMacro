@@ -49,13 +49,13 @@ let package = Package(
             ],
             swiftSettings: [
                 .enableExperimentalFeature("StrictConcurrency"),
-                .unsafeFlags(
-                    [
-                        "-Xfrontend", "-entry-point-function-name",
-                        "-Xfrontend", "wWinMain",
-                    ],
-                    .when(platforms: [.windows])
-                ),
+                // .unsafeFlags(
+                //     [
+                //         "-Xfrontend", "-entry-point-function-name",
+                //         "-Xfrontend", "wWinMain",
+                //     ],
+                //     .when(platforms: [.windows])
+                // ),
             ]
         ),
         // I usually put API tests in with the main test target but then it depends on
