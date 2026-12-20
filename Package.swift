@@ -69,6 +69,7 @@ let package = Package(
         .testTarget(
             name: "UseCaseMacroTests",
             dependencies: [
+                "UseCaseMacro",
                 "UseCaseMacroMacros",
                 .product(name: "MacroTesting", package: "swift-macro-testing"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
